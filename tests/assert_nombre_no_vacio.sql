@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('stg_pokemon') }} WHERE LENGTH(pokemon_name) < 1

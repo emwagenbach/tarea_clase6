@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_pokemon
+    description: "Modelo de pokemon con tests de calidad"
+    columns:
+      - name: id
+        tests:
+          - unique    # Genérico 1
+          - not_null  # Genérico 2
+      - name: pokemon_name
+        tests:
+          - not_null  # Genérico 3
+          - dbt_expectations.expect_column_values_to_match_regex: # Expectations 1
+              regex: "^[a-z\\-]+$"
+      - name: height
+        tests:
+          - not_null  # Genérico 4
+          - dbt_expectations.expect_column_values_to_be_between: # Expectations 2
+              min_value: 1
+              max_value: 1000
+      - name: type_1
+        tests:
+          - accepted_values: # Genérico 5
+              values: ['grass', 'fire', 'water', 'electric', 'psychic']
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between: # Expectations 3
+          min_value: 1
+          max_value: 5000
